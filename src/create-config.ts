@@ -2,16 +2,14 @@ import type { Config } from 'eslint/config';
 
 import { defineConfig } from 'eslint/config';
 
+import type { NormalizedTypeScriptOptions } from '@/internal/create-config-schema';
 import type {
   CreateConfigOptions,
   FlatConfig,
   TypeScriptScopeOptions,
 } from '@/types';
 
-import {
-  type NormalizedTypeScriptOptions,
-  parseCreateConfigOptions,
-} from '@/internal/create-config-schema';
+import { parseCreateConfigOptions } from '@/internal/create-config-schema';
 import {
   base,
   createTypeScriptContext,

@@ -1,5 +1,5 @@
 import { defineConfig } from 'eslint/config';
-import { parseCreateConfigOptions, } from './internal/create-config-schema.js';
+import { parseCreateConfigOptions } from './internal/create-config-schema.js';
 import { base, createTypeScriptContext, prettier, stylistic, stylisticTypeAware, } from './layers/index.js';
 export function createConfig(options = {}, ...overrides) {
     const { ignores, rootDir, typescript } = parseCreateConfigOptions(options);

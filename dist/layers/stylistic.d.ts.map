@@ -1,1 +1,1 @@
-{"version":3,"file":"stylistic.d.ts","sourceRoot":"","sources":["../../src/layers/stylistic.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,SAAS,CAAC;AAwB3C,wBAAgB,SAAS,IAAI,WAAW,CAEvC;AAED,wBAAgB,kBAAkB,IAAI,WAAW,CAEhD"}
+{"version":3,"file":"stylistic.d.ts","sourceRoot":"","sources":["../../src/layers/stylistic.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,SAAS,CAAC;AAyB3C,wBAAgB,SAAS,IAAI,WAAW,CAEvC;AAED,wBAAgB,kBAAkB,IAAI,WAAW,CAEhD"}

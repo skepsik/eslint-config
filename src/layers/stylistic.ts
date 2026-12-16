@@ -16,6 +16,7 @@ const syntaxRules = {
       varsIgnorePattern: '^_',
     },
   ],
+  'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
 } satisfies RulesConfig;
 
 const typeAwareRules = {

@@ -1,3 +1,4 @@
+import importPlugin from 'eslint-plugin-import';
 import tseslint from 'typescript-eslint';
 import { tsFiles } from '../../internal/constants.js';
 import { buildParserLanguageOptions, normalizeProjectService, } from '../../internal/project-service.js';
@@ -31,6 +32,7 @@ function buildScopeConfig(rootDir, options) {
         : undefined;
     const config = {
         files,
+        plugins: { import: importPlugin },
     };
     if (rootDir !== undefined || projectService !== undefined) {
         config.languageOptions = buildParserLanguageOptions(rootDir, projectService);

@@ -14,6 +14,7 @@ npm i -D eslint typescript-eslint @skepsik/eslint-config
 
 - `@eslint/js`
 - `eslint-config-prettier`
+- `eslint-plugin-import`
 - `eslint-plugin-perfectionist`
 
 Node.js ≥ 22.
@@ -188,15 +189,15 @@ export default createConfig(
 
 ### Слои и rules kits
 
-| Функция                                | Возвращает    | Роль                                           |
-| -------------------------------------- | ------------- | ---------------------------------------------- |
-| `base({ ignores? })`                   | `Config[]`    | игноры, `@eslint/js`, perfectionist            |
-| `createTypeScriptContext({ rootDir })` | контекст      | `rootDir` для `recommended()` / `strict()`     |
-| `ts.recommended(scope?)`               | `Config[]`    | preset tseslint + parser scope + merge `rules` |
-| `ts.strict(scope?)`                    | `Config[]`    | то же с пресетом `strict`                      |
-| `stylistic()`                          | `RulesConfig` | `consistent-type-imports`, `no-unused-vars`    |
-| `stylisticTypeAware()`                 | `RulesConfig` | `consistent-type-exports` (нужен type info)    |
-| `prettier()`                           | `Config[]`    | `eslint-config-prettier` (ставить последним)   |
+| Функция                                | Возвращает    | Роль                                                                           |
+| -------------------------------------- | ------------- | ------------------------------------------------------------------------------ |
+| `base({ ignores? })`                   | `Config[]`    | игноры, `@eslint/js`, perfectionist                                            |
+| `createTypeScriptContext({ rootDir })` | контекст      | `rootDir` для `recommended()` / `strict()`                                     |
+| `ts.recommended(scope?)`               | `Config[]`    | preset tseslint + parser scope + merge `rules`                                 |
+| `ts.strict(scope?)`                    | `Config[]`    | то же с пресетом `strict`                                                      |
+| `stylistic()`                          | `RulesConfig` | `consistent-type-imports`, `consistent-type-specifier-style`, `no-unused-vars` |
+| `stylisticTypeAware()`                 | `RulesConfig` | `consistent-type-exports` (нужен type info)                                    |
+| `prettier()`                           | `Config[]`    | `eslint-config-prettier` (ставить последним)                                   |
 
 `TypeScriptScopeOptions`: `{ files?, ignores?, projectService?, rules? }`.
 
@@ -250,11 +251,11 @@ Scope `ignores` имеет смысл при `rootDir`, `projectService`, `typeC
 
 1. игнор `**/dist/**` (+ кастомные `ignores`)
 2. `@eslint/js` recommended
-3. пресет `typescript-eslint` из `typescript.preset` и `typescript.projectService`
-4. `eslint-plugin-perfectionist` — `recommended-natural`
-5. `stylistic()` + `stylisticTypeAware()` (если есть `projectService`) в одном typescript scope
-6. `eslint-config-prettier` (последним)
-7. твои переопределения
+3. `eslint-plugin-perfectionist` — `recommended-natural`
+4. пресет `typescript-eslint` из `typescript.preset` и `typescript.projectService`
+5. TypeScript-блок с правилами `stylistic()` и, при наличии `projectService`, `stylisticTypeAware()`
+6. твои переопределения
+7. `eslint-config-prettier`
 
 ## Зачем `rootDir`
 
@@ -284,23 +285,19 @@ Scope `ignores` имеет смысл при `rootDir`, `projectService`, `typeC
 import { Config, defineConfig } from 'eslint/config'; // Config только как тип → error
 ```
 
-**Что нужно:**
+**Пример исправления**
 
 ```ts
 import type { Config } from 'eslint/config';
 import { defineConfig } from 'eslint/config';
 ```
 
-**Что не ловит:** inline `{ type Config }` и смешанный `import { type Config, defineConfig }` — для TypeScript это валидная type-only форма. ESLint `consistent-type-imports` тоже не требует разносить такие импорты.
-
-Итого: `verbatimModuleSyntax` + `consistent-type-imports` дополняют друг друга на «забыли `type`», но **не заменяют** стиль «всегда `import type` отдельной строкой».
-
 ## dependencies и peerDependencies
 
-| Пакет                                                                 | Роль                                                   |
-| --------------------------------------------------------------------- | ------------------------------------------------------ |
-| `eslint`, `typescript-eslint`                                         | **peerDependencies** — одна общая копия в потребителе. |
-| `@eslint/js`, `eslint-config-prettier`, `eslint-plugin-perfectionist` | **dependencies** — идут с пакетом.                     |
+| Пакет                                                                                         | Роль                                                   |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `eslint`, `typescript-eslint`                                                                 | **peerDependencies** — одна общая копия в потребителе. |
+| `@eslint/js`, `eslint-config-prettier`, `eslint-plugin-import`, `eslint-plugin-perfectionist` | **dependencies** — идут с пакетом.                     |
 
 ## Не реализовано
 

@@ -1,6 +1,7 @@
 import type { ConfigWithExtends } from '@eslint/config-helpers';
 import type { Config } from 'eslint/config';
 
+import importPlugin from 'eslint-plugin-import';
 import tseslint from 'typescript-eslint';
 
 import type {
@@ -62,6 +63,7 @@ function buildScopeConfig(
 
   const config: Config = {
     files,
+    plugins: { import: importPlugin },
   };
 
   if (rootDir !== undefined || projectService !== undefined) {

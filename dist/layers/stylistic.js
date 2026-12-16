@@ -14,6 +14,7 @@ const syntaxRules = {
             varsIgnorePattern: '^_',
         },
     ],
+    'import/consistent-type-specifier-style': ['error', 'prefer-top-level'],
 };
 const typeAwareRules = {
     '@typescript-eslint/consistent-type-exports': 'error',
