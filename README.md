@@ -4,7 +4,7 @@
 
 ## Установка
 
-peerDependencies (ставятся в проекте-потребителе):
+`eslint` и `typescript-eslint` объявлены в `peerDependencies`. Конфиг использует те же экземпляры пакетов, что и проект.
 
 ```bash
 npm i -D eslint typescript-eslint @skepsik/eslint-config
@@ -291,13 +291,6 @@ import { Config, defineConfig } from 'eslint/config'; // Config только к�
 import type { Config } from 'eslint/config';
 import { defineConfig } from 'eslint/config';
 ```
-
-## dependencies и peerDependencies
-
-| Пакет                                                                                         | Роль                                                   |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `eslint`, `typescript-eslint`                                                                 | **peerDependencies** — одна общая копия в потребителе. |
-| `@eslint/js`, `eslint-config-prettier`, `eslint-plugin-import`, `eslint-plugin-perfectionist` | **dependencies** — идут с пакетом.                     |
 
 ## Не реализовано
 
